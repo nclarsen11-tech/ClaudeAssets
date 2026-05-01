@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>HSE Global Series — Event Recap | Fluix Internal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --signal:#EBFA00;
+  --field:#142828;
+  --field-soft:#1d3434;
+  --dark:#1A1A1A;
+  --grey:#C5C2BD;
+  --grey-50:#E6E4DE;
+  --grey-25:#F3F3F1;
+  --green-deep:#3D5E29;
+  --green-light:#4FCA55;
+  --white:#FFFFFF;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--grey-25);color:var(--dark);font-family:'IBM Plex Sans',Inter,Arial,sans-serif;line-height:1.4}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px 80px}
+h1,h2,h3,h4{font-family:'Roboto Condensed',Arial Narrow,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:0;margin:0;line-height:1}
+.cap{font-family:'IBM Plex Mono',Menlo,Consolas,monospace;font-weight:500;text-transform:uppercase;letter-spacing:0.04em;font-size:11px}
+
+/* ---- Hero ---- */
+.hero{background:var(--field);color:var(--white);padding:48px 28px 56px;border-top:8px solid var(--signal);margin-bottom:32px}
+.hero-inner{max-width:1180px;margin:0 auto}
+.hero .cap{color:var(--signal);margin-bottom:18px;display:block}
+.hero h1{font-size:54px;line-height:0.95;margin-bottom:18px;max-width:900px}
+.hero .sub{font-size:17px;font-weight:400;color:var(--grey);max-width:820px}
+.hero .meta{margin-top:28px;display:flex;gap:24px;flex-wrap:wrap;color:var(--grey)}
+.hero .meta span{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.04em}
+.hero .meta b{color:var(--signal);font-weight:500}
+
+/* ---- KPI strip ---- */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:36px}
+.kpi{background:var(--white);border:1px solid var(--grey);padding:18px 18px 16px;border-radius:2px;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--signal)}
+.kpi .num{font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:42px;color:var(--field);line-height:1;margin-bottom:6px}
+.kpi .lab{font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:var(--dark)}
+
+/* ---- Sections ---- */
+section{margin-bottom:44px}
+.s-head{display:flex;align-items:baseline;gap:16px;margin-bottom:18px;border-bottom:2px solid var(--field);padding-bottom:10px}
+.s-head h2{font-size:26px;color:var(--field)}
+.s-head .cap{color:var(--dark);opacity:0.6}
+
+/* ---- Cards ---- */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--white);border:1px solid var(--grey);border-radius:2px;padding:22px 22px 20px;position:relative}
+.card.full{grid-column:1/-1}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:6px}
+.card h3{font-size:22px;color:var(--field)}
+.card .meta{font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:var(--dark);opacity:0.7;margin-top:4px;margin-bottom:14px}
+.card p{margin:0 0 10px;font-size:14px}
+.card h4{font-size:13px;color:var(--field);margin:14px 0 6px;letter-spacing:0.02em}
+.card ul{margin:0 0 4px;padding-left:18px}
+.card li{font-size:14px;margin-bottom:4px}
+.card .who{font-size:13px;color:var(--dark);opacity:0.85;margin-bottom:14px}
+.card .who b{color:var(--field)}
+
+/* ---- Status chips ---- */
+.chip{display:inline-block;padding:5px 10px;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.05em;white-space:nowrap}
+.chip.hot{background:var(--signal);color:var(--field)}
+.chip.warm{background:var(--green-light);color:var(--field)}
+.chip.watch{background:var(--grey);color:var(--dark)}
+.chip.pending{background:var(--green-deep);color:var(--white)}
+.chip.neutral{background:var(--grey-50);color:var(--dark);border:1px solid var(--grey)}
+
+/* ---- Fit bar ---- */
+.fit{display:flex;align-items:center;gap:8px;margin:6px 0 10px}
+.fit .bar{flex:1;height:6px;background:var(--grey-50);border-radius:1px;overflow:hidden}
+.fit .bar i{display:block;height:100%;background:var(--field)}
+.fit .lab{font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:var(--field)}
+
+/* ---- Tables ---- */
+table{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--grey);font-size:13px}
+thead th{background:var(--field);color:var(--white);text-align:left;padding:10px 12px;font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.05em;font-weight:500}
+tbody td{padding:10px 12px;border-bottom:1px solid var(--grey-50);vertical-align:top}
+tbody tr:nth-child(even) td{background:var(--grey-25)}
+tbody tr:last-child td{border-bottom:none}
+td.mono{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.02em;color:var(--field)}
+
+/* ---- Recap (TL;DR) block ---- */
+.tldr{background:var(--field);color:var(--white);padding:30px 32px;border-radius:2px;margin-bottom:36px;position:relative;overflow:hidden}
+.tldr::after{content:"";position:absolute;right:0;top:0;bottom:0;width:6px;background:var(--signal)}
+.tldr .cap{color:var(--signal);display:block;margin-bottom:10px}
+.tldr h2{color:var(--white);font-size:26px;margin-bottom:14px;max-width:880px}
+.tldr p{margin:0 0 10px;font-size:15px;color:var(--grey-50);max-width:920px}
+.tldr p:last-child{margin-bottom:0}
+.tldr b{color:var(--signal);font-weight:500}
+.tldr-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:22px}
+.tldr-grid .stat{background:var(--field-soft);padding:16px 18px;border-left:3px solid var(--signal)}
+.tldr-grid .stat .n{font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:34px;color:var(--signal);line-height:1}
+.tldr-grid .stat .l{font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:var(--grey);margin-top:6px}
+
+/* ---- Learnings ---- */
+.learn{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:8px}
+.learn .item{background:var(--white);border:1px solid var(--grey);border-left:4px solid var(--signal);padding:18px 20px;border-radius:2px}
+.learn .item h4{font-size:14px;color:var(--field);margin-bottom:8px;letter-spacing:0.02em}
+.learn .item p{margin:0;font-size:14px}
+.learn .quote{background:var(--grey-50);font-style:italic;font-size:13px;padding:10px 12px;margin-top:10px;border-left:3px solid var(--green-deep);color:var(--field)}
+
+/* ---- Next actions ---- */
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.act{background:var(--white);border:1px solid var(--grey);border-left:4px solid var(--signal);padding:16px 18px;border-radius:2px}
+.act .cap{display:block;color:var(--field);margin-bottom:6px}
+.act p{margin:0;font-size:14px}
+
+/* ---- Flag banner ---- */
+.flag{background:var(--grey-50);border:1px dashed var(--green-deep);border-left:4px solid var(--green-deep);padding:16px 20px;border-radius:2px;margin-bottom:18px}
+.flag .cap{color:var(--green-deep);display:block;margin-bottom:6px}
+.flag p{margin:0;font-size:14px;color:var(--dark)}
+
+/* ---- Footer ---- */
+.foot{margin-top:50px;padding-top:20px;border-top:1px solid var(--grey);font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:var(--dark);opacity:0.7;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media (max-width:780px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .cards,.actions,.learn,.tldr-grid{grid-template-columns:1fr}
+  .hero h1{font-size:36px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="cap">Fluix · Internal Sales Recap</span>
+    <h1>HSE Global Series — Event Recap</h1>
+    <p class="sub">Two-day post-event synthesis. Pipeline shape, hot accounts, what resonated in the booth, and the immediate follow-up plan. Distilled from the floor and the post-event signup sheet.</p>
+    <div class="meta">
+      <span>Event · <b>HSE Global Series</b></span>
+      <span>Owner · <b>Nick Larsen</b></span>
+      <span>Updated · <b>May 1, 2026</b></span>
+      <span>Audience · <b>Fluix Sales / RevOps</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ============= EVENT RECAP ============= -->
+  <div class="tldr">
+    <span class="cap">Event Recap</span>
+    <h2>The show produced 8 hot accounts, 7 warm accounts, and 3 meetings already booked over the next two weeks.</h2>
+    <p>The strongest signal of the event came from <b>Geoquest USA</b> and <b>Fugro</b> — both want pilots, both have champions inside, and both fit core Fluix ICP shape. Cheryl Walsh (Fugro) is "super interested" and is Derek Hibbard's boss; Stuart Brooks (Geoquest) is the leader and very explicitly wants to pilot Fluix.</p>
+    <p>Outside the marquee accounts, the surprise upside came from <b>Digital Realty</b> (datacenter inspection forms + permit-to-work, regulations still emerging — wants agility), <b>Montera Infrastructure</b> (wants demo), <b>Hunting Energy Services</b> (replacing current environment), and <b>JLL</b> (Canadian EHS lead looking for one universal tool to roll out to clients). Philips brought a group of three; <b>ELW Industrial</b> brought a Mexico/Brazil group hot on a demo.</p>
+    <p>The pitch motion that worked: framing Fluix as <b>inspection automation that captures all the data</b>, then walking the conversation into <b>dashboards and AI</b>. Combined with <b>quick onboarding</b>, <b>phased implementation</b>, and <b>free pilots</b>, this consistently moved buyers from interested to demo-ready.</p>
+
+    <div class="tldr-grid">
+      <div class="stat"><div class="n">3</div><div class="l">Meetings booked · next 2 weeks</div></div>
+      <div class="stat"><div class="n">8</div><div class="l">Hot accounts to sequence</div></div>
+      <div class="stat"><div class="n">7</div><div class="l">Warm accounts in evaluation</div></div>
+    </div>
+  </div>
+
+  <!-- ============= KPI strip ============= -->
+  <div class="kpis">
+    <div class="kpi"><div class="num">15</div><div class="lab">Qualified conversations</div></div>
+    <div class="kpi"><div class="num">8</div><div class="lab">Hot accounts</div></div>
+    <div class="kpi"><div class="num">7</div><div class="lab">Warm accounts</div></div>
+    <div class="kpi"><div class="num">3</div><div class="lab">Meetings booked · 2 wks</div></div>
+    <div class="kpi"><div class="num">2</div><div class="lab">Pilot interest signals</div></div>
+  </div>
+
+  <!-- ============= WHAT RESONATED ============= -->
+  <section>
+    <div class="s-head">
+      <h2>What resonated — booth pitch learnings</h2>
+      <span class="cap">Repeatable plays for the team</span>
+    </div>
+
+    <div class="learn">
+      <div class="item">
+        <h4>The "inspection automation that captures all the data" frame</h4>
+        <p>Reframing Fluix from a forms tool to inspection automation moved the conversation from "we already have an app" to "what could we do with the data?" — and naturally opened up the dashboards / AI conversation. People leaned in.</p>
+        <div class="quote">Lead with: "Fluix automates the inspection — and captures every data point. Then your dashboards and AI sit on top of that."</div>
+      </div>
+
+      <div class="item">
+        <h4>Quick onboarding + phased implementation</h4>
+        <p>The biggest objection at HSE shows is "rollouts are painful, our last one failed." Naming this directly — and pitching a phased, milestone-driven implementation — defused it every time. Stuart Brooks (Geoquest) responded specifically to this.</p>
+        <div class="quote">Lead with: "We don't ship the whole thing at once. We pick one process, one team, and prove it — then expand."</div>
+      </div>
+
+      <div class="item">
+        <h4>Free pilots as the de-risker</h4>
+        <p>Free pilot was the single biggest accelerator from "interested" to "let's book a demo." It removes procurement friction and gives the champion air-cover to push internally. Multiple HOT accounts flagged the pilot path as the reason they want to move.</p>
+        <div class="quote">Lead with: "Run a paid-in-outcomes pilot — no cost to start. If it works, we keep going."</div>
+      </div>
+
+      <div class="item">
+        <h4>Dashboards + AI as the upside narrative</h4>
+        <p>Once people accepted Fluix as the data-capture layer, "what can we do with it" became the natural next question — and dashboards plus AI ("conversations you can control") landed as the upside, not the lead. Useful for the slide-2 of every demo deck.</p>
+        <div class="quote">Lead with: "Once the data is captured, you can ask it questions — without losing control of where your data goes."</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= HOT LEADS ============= -->
+  <section>
+    <div class="s-head">
+      <h2>Hot leads — demo / pilot intent</h2>
+      <span class="cap">Sequence first · this week</span>
+    </div>
+
+    <div class="cards">
+
+      <!-- Geoquest -->
+      <article class="card full">
+        <div class="top">
+          <div>
+            <h3>Geoquest USA</h3>
+            <div class="meta">Civil infra · MSE retaining walls · Owned by Soletanche Freyssinet (FR)</div>
+          </div>
+          <span class="chip hot">Hot · Pilot signal</span>
+        </div>
+
+        <div class="fit"><span class="lab">Fluix fit</span><div class="bar"><i style="width:92%"></i></div><span class="lab">9.2 / 10</span></div>
+
+        <p class="who"><b>Champions:</b> Stuart Brooks — VP H&amp;S, "Leader here, very very much wants to pilot Fluix" · Ricardo Lenoir — Waco division (concrete wall forms) · plus 2 others on-site, 4 total from Geoquest at the show.</p>
+
+        <h4>Who they are</h4>
+        <p>Formerly The Reinforced Earth Company USA — rebranded to Geoquest USA in 2025 to align with the global Geoquest group (formerly Terre Armée), part of the French civil-engineering giant Soletanche Freyssinet. They design and supply MSE retaining walls, T-Wall systems, sound barriers, and arch structures. Multiple sister entities operate under the parent.</p>
+
+        <h4>Why Fluix fits</h4>
+        <p>Heavy civil with a distributed install workforce — JSAs, pre-job toolbox talks, daily install reporting — currently all run in Excel. Stuart explicitly said process is the priority before forms and data. Their last HSE rollout was "terrible," which is exactly the failure mode Fluix's phased onboarding solves.</p>
+
+        <h4>What we talked about</h4>
+        <ul>
+          <li>The "Dallas Dan" use case — daily square-foot installed reconciled against project completion, today done across linked Excel sheets. Replace with Fluix daily reports + dashboards.</li>
+          <li>Toolbox talks &amp; pre-job briefs digitized so the VP H&amp;S has signal across sister entities.</li>
+          <li>Pilot scope — start with one division (likely Waco walls) before rolling to the other Geoquest entities.</li>
+          <li>Phased rollout pitch landed hard — a direct response to their failed previous deployment.</li>
+        </ul>
+
+        <h4>Next action</h4>
+        <p>Hold the booked discovery + demo. Bring a phased-rollout narrative, not a feature tour. Reference the previous failed rollout — lead with how Fluix avoids it.</p>
+      </article>
+
+      <!-- Fugro -->
+      <article class="card full">
+        <div class="top">
+          <div>
+            <h3>Fugro</h3>
+            <div class="meta">Dutch geo-data leader · Offshore wind site characterization · Marine + onshore</div>
+          </div>
+          <span class="chip hot">Hot · Crawl-walk-run pilot</span>
+        </div>
+
+        <div class="fit"><span class="lab">Fluix fit</span><div class="bar"><i style="width:95%"></i></div><span class="lab">9.5 / 10 — core ICP</span></div>
+
+        <p class="who"><b>Champions:</b> Cheryl Walsh — c.walsh@fugro.com — "Super interested!!!" · Derek Hibbard — d.hibbard@fugro.com — "Boss · crawl walk run pilot." Cheryl appears to be the more senior of the two; Derek is positioning a phased ("crawl, walk, run") pilot internally.</p>
+
+        <h4>Who they are</h4>
+        <p>The world's leading geo-data company — offshore site characterization, marine surveys, onshore investigations. Just (April 2026) won the Petrobras Brazilian offshore wind pilot, South America's first licensed offshore wind project. Public positioning is explicitly about reducing offshore HSE risk via remote operations and integrated data — exactly the language Fluix sells against.</p>
+
+        <h4>Why Fluix fits</h4>
+        <p>Core Fluix wind-energy ICP. Field crews, offshore vessels, distributed onshore investigation teams — all running inspections, permits, and HSE process today. Fluix's offshore-wind playbook maps almost 1:1.</p>
+
+        <h4>What we talked about</h4>
+        <ul>
+          <li>Crawl-walk-run pilot framing matched their internal language — Derek is already pre-selling phased adoption.</li>
+          <li>Inspection automation + dashboards + AI — Cheryl was visibly engaged on the "control your own data" framing.</li>
+          <li>Free pilot to de-risk the first crawl phase.</li>
+        </ul>
+
+        <h4>Next action</h4>
+        <p>Send Cheryl + Derek a paired follow-up. Position Cheryl as exec sponsor, Derek as champion. Pre-sell a crawl-phase pilot scope (one team / one inspection workflow) before discovery.</p>
+      </article>
+
+      <!-- AmeriGas -->
+      <article class="card full">
+        <div class="top">
+          <div>
+            <h3>AmeriGas</h3>
+            <div class="meta">Largest US propane retailer · UGI subsidiary · Distributed field workforce</div>
+          </div>
+          <span class="chip hot">Hot · Demo + pilot scoping</span>
+        </div>
+
+        <div class="fit"><span class="lab">Fluix fit</span><div class="bar"><i style="width:88%"></i></div><span class="lab">8.8 / 10</span></div>
+
+        <p class="who"><b>Champion:</b> Dylan Lupini — Waco — dylan.lupini@amerigas.com. "Reach out to figure out demo and pilot."</p>
+
+        <h4>Who they are</h4>
+        <p>The largest propane retailer in the US — the brand behind tank-exchange cages at Lowe's, Home Depot, and 50,000+ retail locations. Field workforce of drivers and service techs running daily safety inspections across a vast distributed footprint.</p>
+
+        <h4>Why Fluix fits</h4>
+        <p>100% paper-based inspection process today. Classic Fluix wedge: drivers and service techs running paper checklists across thousands of vehicles and tank assets — no central visibility, no audit trail. Fluix replaces the clipboard, gives ops a real-time view, and produces audit-ready records out of the box.</p>
+
+        <h4>Next action</h4>
+        <p>Hold the booked demo. Pre-frame as inspection automation → data capture → dashboards. Confirm if Dylan is the buyer or an influencer; identify the H&amp;S exec sponsor.</p>
+      </article>
+
+      <!-- Cushman & Wakefield -->
+      <article class="card full">
+        <div class="top">
+          <div>
+            <h3>Cushman &amp; Wakefield</h3>
+            <div class="meta">Global commercial real estate &amp; facilities management</div>
+          </div>
+          <span class="chip hot">Hot · Demo + reseller motion</span>
+        </div>
+
+        <div class="fit"><span class="lab">Fluix fit</span><div class="bar"><i style="width:78%"></i></div><span class="lab">7.8 / 10</span></div>
+
+        <p class="who"><b>Champion:</b> Joan Hernandez — joancumba@gmail.com. "Demo — she will compare multiple software and present to her clients." Names Ericsson as a tenant client.</p>
+
+        <h4>Why this is now hot</h4>
+        <p>Joan upgraded from "comparing vendors" to "wants the demo" by the end of the show. The path to a win here is becoming her preferred recommendation to her FM clients — a partner / reseller motion, not a direct sale.</p>
+
+        <h4>Next action</h4>
+        <p>Hold the booked demo. Frame for client-facing reuse — pricing, security/SOC posture, FM proof points. Send a partner-style packet she can drop into a client deck.</p>
+      </article>
+
+      <!-- Montera Infrastructure -->
+      <article class="card">
+        <div class="top">
+          <div>
+            <h3>Montera Infrastructure</h3>
+            <div class="meta">Infrastructure construction</div>
+          </div>
+          <span class="chip hot">Hot · Wants demo</span>
+        </div>
+        <p class="who"><b>Champion:</b> Chris Pendergrass — cpendergrass@montera.com. "Wants demo."</p>
+        <h4>Why Fluix fits</h4>
+        <p>Infrastructure construction is a strong Fluix shape — distributed crews, daily JSAs, inspections, permit-to-work flows. Chris asked for the demo at the booth.</p>
+        <h4>Next action</h4>
+        <p>Book demo this week. Default infrastructure / heavy-civil discovery script.</p>
+      </article>
+
+      <!-- Philips - Amy Taylor -->
+      <article class="card">
+        <div class="top">
+          <div>
+            <h3>Philips <span style="font-weight:400;color:var(--dark);opacity:0.6;font-size:14px;text-transform:none;font-family:'IBM Plex Sans',sans-serif">— Amy Taylor</span></h3>
+            <div class="meta">Healthcare tech / device manufacturer</div>
+          </div>
+          <span class="chip hot">Hot · Demo first</span>
+        </div>
+        <p class="who"><b>Champion:</b> Amy Taylor — amy.wallace@philips.com. "Needs a demo first."</p>
+        <h4>Note</h4>
+        <p>Philips brought 3 attendees — Amy (hot), Kevin Morgan, and Mark Fowler (warm). Likely a coordinated EHS evaluation. Amy is the actionable contact.</p>
+        <h4>Next action</h4>
+        <p>Book the demo. Use it to surface the broader Philips EHS buying group — Kevin and Mark are likely on the same team.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============= WARM ============= -->
+  <section>
+    <div class="s-head">
+      <h2>Warm — interested, in evaluation</h2>
+      <span class="cap">Stay close · differentiate</span>
+    </div>
+
+    <div class="cards">
+
+      <!-- Digital Realty -->
+      <article class="card full">
+        <div class="top">
+          <div>
+            <h3>Digital Realty</h3>
+            <div class="meta">Global datacenter operator · Construction &amp; ops at scale</div>
+          </div>
+          <span class="chip warm">Warm · Specific use case</span>
+        </div>
+
+        <div class="fit"><span class="lab">Fluix fit</span><div class="bar"><i style="width:82%"></i></div><span class="lab">8.2 / 10</span></div>
+
+        <p class="who"><b>Champion:</b> Aisha Anderson — aianderson@digitalrealty.com.</p>
+
+        <h4>What she said</h4>
+        <p>"Involved in datacenter building. They are needing inspection forms, permit to work, and more. Compliance and regulations are still emerging in this space — agility and adaptability as their space evolves is critical. Wants a demo. Warm to lukewarm."</p>
+
+        <h4>Why Fluix fits</h4>
+        <p>Datacenter construction is the surprise upside of the event. Inspection forms + permit-to-work + adaptable compliance is dead-center Fluix territory. The "regulations are still emerging" framing is a pitch unlock — Fluix lets them iterate forms and processes in days, not procurement cycles.</p>
+
+        <h4>Next action</h4>
+        <p>Send a datacenter-construction angle. Lead with adaptability — "your forms can evolve as the regulations do." Book a demo and be ready with a permit-to-work workflow example.</p>
+      </article>
+
+      <!-- Hunting Energy Services -->
+      <article class="card">
+        <div class="top">
+          <div>
+            <h3>Hunting Energy Services</h3>
+            <div class="meta">Energy services · Field ops</div>
+          </div>
+          <span class="chip warm">Warm · Replacing current tool</span>
+        </div>
+        <p class="who"><b>Champion:</b> Shane Sullivan — shane.sullivan@hunting.com (inferred).</p>
+        <h4>What he said</h4>
+        <p>"Shane was interested — they are looking at replacing their current environment. Very interested in a demo."</p>
+        <h4>Next action</h4>
+        <p>Active displacement opportunity. Probe the incumbent (likely SafetyCulture / iAuditor or a homegrown tool) before the demo so we can land the differentiation cleanly.</p>
+      </article>
+
+      <!-- JLL -->
+      <article class="card">
+        <div class="top">
+          <div>
+            <h3>JLL</h3>
+            <div class="meta">Global commercial real estate &amp; FM</div>
+          </div>
+          <span class="chip warm">Warm · Universal-tool buyer</span>
+        </div>
+        <p class="who"><b>Champion:</b> Marie Drader — marie.drader@jll.com. Canadian lead for JLL EHS.</p>
+        <h4>What she said</h4>
+        <p>"Asked good questions — Canadian lead for JLL EHS. Desire to adopt universal software for clients."</p>
+        <h4>Why Fluix fits</h4>
+        <p>Same shape as Cushman &amp; Wakefield — a global FM that wants a single EHS tool to standardize across client portfolios. Reseller / partner motion, not a direct sale. Higher-quality buyer than C&amp;W in early signal (asking good questions).</p>
+        <h4>Next action</h4>
+        <p>Send the partner-style packet (pricing, security, FM proof points). Frame for a multi-client rollout, not a single account.</p>
+      </article>
+
+      <!-- ELW Industrial -->
+      <article class="card">
+        <div class="top">
+          <div>
+            <h3>ELW Industrial</h3>
+            <div class="meta">Industrial services · Mexico + Brazil + global</div>
+          </div>
+          <span class="chip warm">Warm · Group attendance</span>
+        </div>
+        <p class="who"><b>Champion:</b> Elisa Rodriguez — elisa.rodriguez@elw-industrial.com (inferred).</p>
+        <h4>What she said</h4>
+        <p>"They had a group here — very interested in a demo and they seemed motivated. Mexico / Brazil — global."</p>
+        <h4>Next action</h4>
+        <p>Book the demo for the group. Confirm geo &amp; language requirements — Spanish + Portuguese readiness should be referenced explicitly.</p>
+      </article>
+
+      <!-- Philips - Mark Fowler / Kevin Morgan -->
+      <article class="card">
+        <div class="top">
+          <div>
+            <h3>Philips <span style="font-weight:400;color:var(--dark);opacity:0.6;font-size:14px;text-transform:none;font-family:'IBM Plex Sans',sans-serif">— Fowler &amp; Morgan</span></h3>
+            <div class="meta">Same EHS buying group as Amy Taylor (Hot)</div>
+          </div>
+          <span class="chip warm">Warm · Buying group</span>
+        </div>
+        <p class="who"><b>Contacts:</b> Mark Fowler — mark.fowler@philips.com · Kevin Morgan — kevinrobertmorgan@philips.com (inferred).</p>
+        <h4>Note</h4>
+        <p>Both are part of the Philips group of 3 at the show. Treat as the broader buying committee around Amy. Don't sequence them in isolation — pull them into Amy's demo or the follow-up.</p>
+        <h4>Next action</h4>
+        <p>Loop Mark + Kevin into Amy's demo invite. Map the buying committee before any single 1:1 follow-up.</p>
+      </article>
+
+      <!-- Hoist & Crane -->
+      <article class="card">
+        <div class="top">
+          <div>
+            <h3>Hoist &amp; Crane Service Group</h3>
+            <div class="meta">National crane &amp; hoist inspection · Recently acquired by PE</div>
+          </div>
+          <span class="chip warm">Warm · Budget-locked</span>
+        </div>
+        <p class="who"><b>Contact:</b> David Landry — dplandry2003@gmail.com.</p>
+        <h4>What changed</h4>
+        <p>"Was curious — but H&amp;C just got bought by an equity group and is tightening budgets." Budget-locked, not interest-locked. Park until the post-acquisition reset (typically 6–12 months).</p>
+        <h4>Why this is still worth tracking</h4>
+        <p>Inspections are literally their business. Product fit is structurally strong. PE owners typically push tooling consolidation 12–18 months in — that's the re-engagement window.</p>
+        <h4>Next action</h4>
+        <p>Quarterly check-in cadence. Send a one-pager now so it's on file. Re-approach in Q4 once PE has set new ops priorities.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============= PIPELINE TABLE ============= -->
+  <section>
+    <div class="s-head">
+      <h2>Full event pipeline</h2>
+      <span class="cap">All qualified contacts · status &amp; notes</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th style="width:18%">Name</th><th style="width:22%">Company</th><th style="width:24%">Email</th><th style="width:26%">Note</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Stuart Brooks</td><td>Geoquest USA</td><td class="mono">stuart.brooks@geoquest-group.com</td><td>Leader — very much wants to pilot Fluix.</td><td><span class="chip hot">Hot</span></td></tr>
+        <tr><td>Ricardo Lenoir</td><td>Geoquest USA</td><td class="mono">ricardo.lenoir@geoquest-group.com</td><td>Waco division — concrete wall forms.</td><td><span class="chip hot">Hot</span></td></tr>
+        <tr><td>Cheryl Walsh</td><td>Fugro</td><td class="mono">c.walsh@fugro.com</td><td>"Super interested!!!" — Derek's boss.</td><td><span class="chip hot">Hot</span></td></tr>
+        <tr><td>Derek Hibbard</td><td>Fugro</td><td class="mono">d.hibbard@fugro.com</td><td>Crawl-walk-run pilot framing.</td><td><span class="chip hot">Hot</span></td></tr>
+        <tr><td>Dylan Lupini</td><td>AmeriGas</td><td class="mono">dylan.lupini@amerigas.com</td><td>Reach out to figure out demo + pilot.</td><td><span class="chip hot">Hot</span></td></tr>
+        <tr><td>Joan Hernandez</td><td>Cushman &amp; Wakefield</td><td class="mono">joancumba@gmail.com</td><td>Demo — will present to her FM clients.</td><td><span class="chip hot">Hot</span></td></tr>
+        <tr><td>Chris Pendergrass</td><td>Montera Infrastructure</td><td class="mono">cpendergrass@montera.com</td><td>Wants demo.</td><td><span class="chip hot">Hot</span></td></tr>
+        <tr><td>Amy Taylor</td><td>Philips</td><td class="mono">amy.wallace@philips.com</td><td>Needs a demo first.</td><td><span class="chip hot">Hot</span></td></tr>
+        <tr><td>Aisha Anderson</td><td>Digital Realty</td><td class="mono">aianderson@digitalrealty.com</td><td>Datacenter inspection forms + permit-to-work; emerging regs, wants agility.</td><td><span class="chip warm">Warm</span></td></tr>
+        <tr><td>Shane Sullivan</td><td>Hunting Energy Services</td><td class="mono">shane.sullivan@hunting.com</td><td>Replacing current environment; very interested in a demo.</td><td><span class="chip warm">Warm</span></td></tr>
+        <tr><td>Marie Drader</td><td>JLL</td><td class="mono">marie.drader@jll.com</td><td>Canadian EHS lead; wants universal software for clients.</td><td><span class="chip warm">Warm</span></td></tr>
+        <tr><td>Elisa Rodriguez</td><td>ELW Industrial</td><td class="mono">elisa.rodriguez@elw-industrial.com</td><td>Group at booth, motivated for demo. Mexico / Brazil / global.</td><td><span class="chip warm">Warm</span></td></tr>
+        <tr><td>Mark Fowler</td><td>Philips</td><td class="mono">mark.fowler@philips.com</td><td>Part of Philips group (with Amy &amp; Kevin).</td><td><span class="chip warm">Warm</span></td></tr>
+        <tr><td>Kevin Morgan</td><td>Philips</td><td class="mono">kevinrobertmorgan@philips.com</td><td>Part of Philips group (with Amy &amp; Mark).</td><td><span class="chip warm">Warm</span></td></tr>
+        <tr><td>David Landry</td><td>Hoist &amp; Crane Service Group</td><td class="mono">dplandry2003@gmail.com</td><td>Curious — H&amp;C just acquired by PE; budgets tightening.</td><td><span class="chip warm">Warm</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-size:14px;color:var(--field);margin:24px 0 8px">Cold opt-ins · prize-draw / booth scans</h3>
+    <table>
+      <thead>
+        <tr><th style="width:22%">Name</th><th style="width:30%">Company</th><th style="width:36%">Email</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Jacob Young</td><td>Georgia Power</td><td class="mono">jlyoung@southernco.com</td><td><span class="chip neutral">Cold opt-in</span></td></tr>
+        <tr><td>Sebastian Contreras</td><td>Spirax Sarco (AR)</td><td class="mono">sebastian.contreras@ar.spiraxsarco.com</td><td><span class="chip neutral">Cold opt-in</span></td></tr>
+        <tr><td>Paul Leonard</td><td>Sinocelt</td><td class="mono">laohupaul@me.com</td><td><span class="chip neutral">Cold opt-in</span></td></tr>
+        <tr><td>David Owens</td><td>Spirax Group (US)</td><td class="mono">david.owens@us.spiraxsarco.com</td><td><span class="chip neutral">Cold opt-in</span></td></tr>
+        <tr><td>Karl Huntzicker</td><td>Salesforce</td><td class="mono">khuntzicker@salesforce.com</td><td><span class="chip neutral">Cold opt-in</span></td></tr>
+        <tr><td>Dustin Minton</td><td>Continental Resources</td><td class="mono">dustin.minton@clr.com</td><td><span class="chip neutral">Cold opt-in</span></td></tr>
+        <tr><td>Teri Ard</td><td>Lucile Packard Children's Hospital @ Stanford</td><td class="mono">teriardhome@gmail.com</td><td><span class="chip neutral">Cold opt-in</span></td></tr>
+        <tr><td>Ken Gibson</td><td>Slaton Brothers Inc.</td><td class="mono">kgibson@slatonbros.com</td><td><span class="chip neutral">Cold opt-in</span></td></tr>
+        <tr><td>Matthew Schreier</td><td>CBRE</td><td class="mono">matthewschreier@gmail.com</td><td><span class="chip neutral">Cold opt-in</span></td></tr>
+        <tr><td>Joshua Hemsath</td><td>Slaton Bros, Inc</td><td class="mono">josh.hemsath@slatonbros.com</td><td><span class="chip neutral">Cold opt-in</span></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:12px;color:var(--dark);opacity:0.7;margin:10px 0 0;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:0.04em">Note · Personalize first touch for Continental Resources, Georgia Power, CBRE, and Slaton Bros — strongest ICP shapes in the cold list.</p>
+  </section>
+
+  <!-- ============= NEXT ACTIONS ============= -->
+  <section>
+    <div class="s-head">
+      <h2>Next 14 days — execution plan</h2>
+      <span class="cap">3 meetings already on the calendar</span>
+    </div>
+
+    <div class="actions">
+      <div class="act"><span class="cap">Booked meetings · this + next week</span><p>3 demos already on the calendar. Run the new pitch motion on every one — inspection automation → data capture → dashboards / AI, anchored in quick onboarding + free pilot.</p></div>
+      <div class="act"><span class="cap">Geoquest — confirmed pilot path</span><p>Hold the discovery + demo. Phased-rollout narrative front and center. Pre-scope a Waco-walls pilot.</p></div>
+      <div class="act"><span class="cap">Fugro — paired follow-up</span><p>Send Cheryl + Derek a coordinated email. Cheryl as exec sponsor, Derek as champion. Pre-scope the "crawl" phase.</p></div>
+      <div class="act"><span class="cap">AmeriGas — book the demo</span><p>Send Dylan a propane / fuel-logistics inspection 1-pager + a demo time. Identify H&amp;S exec sponsor.</p></div>
+      <div class="act"><span class="cap">Philips — buying-committee map</span><p>Loop Mark and Kevin into Amy's demo invite. Map the EHS buying group before the call.</p></div>
+      <div class="act"><span class="cap">Digital Realty — datacenter angle</span><p>Send Aisha a permit-to-work + datacenter-construction one-pager. Lead with adaptability.</p></div>
+      <div class="act"><span class="cap">JLL &amp; C&amp;W — partner-style packet</span><p>Pricing, security/SOC posture, FM proof points. Frame for a multi-client rollout.</p></div>
+      <div class="act"><span class="cap">Cold list — within 5 days</span><p>Sequence the 10 cold opt-ins into the standard post-event nurture. Personalize for Continental Resources, Georgia Power, CBRE, Slaton Bros.</p></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span>Fluix · Internal · HSE Global Series Event Recap · Updated 2026-05-01</span>
+    <span>Owner · Nick Larsen · nlarsen@readdle.com</span>
+  </div>
+
+</div>
+</body>
+</html>
